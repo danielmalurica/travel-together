@@ -1,0 +1,18 @@
+# Dependențe
+node_modules/
+
+# Build-uri (Backend & Shared)
+dist/
+build/
+
+# Next.js (Frontend)
+.next/
+out/
+
+# Variabile de mediu (Parole, API Keys)
+.env
+.env.local
+.env.*.local
+
+# Fisiere specifice sistemului de operare (Mac)
+.DS_Store

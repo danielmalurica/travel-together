@@ -1,0 +1,1 @@
+export const testMessage = "Salutare din pachetul @travel-together/shared!";

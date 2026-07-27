@@ -1,0 +1,23 @@
+{
+  "name": "travel-together",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "lint": "npm --workspace=@travel-together/shared run lint && npm --workspace=@travel-together/api run lint && npm --workspace=@travel-together/web run lint",
+    "dev:shared": "...",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev:api": "npm run dev --workspace=apps/api",
+    "dev:web": "npm run dev --workspace=apps/web",
+    "build:api": "npm --workspace=@travel-together/shared run build && npm --workspace=@travel-together/api run build",
+    "build:all": "npm run build --workspaces"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}
