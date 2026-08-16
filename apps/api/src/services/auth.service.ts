@@ -17,7 +17,10 @@ export const authService = {
             ...userData,
             passwordHash,
         });
-        return newUser;
+
+        const token = generateToken({ userId: newUser.id, email: newUser.email, role: newUser.role });
+
+        return { ...newUser, token };
     },
     login: async (email: string, password: string) => {
         const user = await authRepository.findByEmail(email);

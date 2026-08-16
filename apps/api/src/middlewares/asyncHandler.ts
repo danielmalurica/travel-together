@@ -7,7 +7,7 @@ type AsyncExpressHandler = (
   req: Request,
   res: Response,
   next: NextFunction
-) => Promise<any | void>;
+) => Promise<unknown | void>;
 
 export const asyncHandler =
   (fn: AsyncExpressHandler) =>

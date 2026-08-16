@@ -20,7 +20,7 @@ export const sendResponse = <T>(
   statusCode: number,
   data: T,
   message?: string,
-  meta?: any
+  meta?: unknown
 ) => {
   const response = new ApiResponse(statusCode, data, message, meta);
 

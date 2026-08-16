@@ -1,6 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { authRepository } from '../repositories/auth.repository';
-import bcrypt, { hashSync } from 'bcrypt';
 import { authService } from './auth.service';
 import { comparePassword, hashPassword } from '../utils/password.utis';
 import { generateToken } from '../utils/jwt';

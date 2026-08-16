@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, Mock } from 'vitest';
 import pool from '../config/db';
 import { authRepository } from './auth.repository';
 
@@ -16,7 +16,7 @@ describe('authRepository', () => {
 
     it('should find a user by email', async () => {
         const mockUser = { id: 1, email: 'test@example.com' };
-        (pool.query as any).mockResolvedValue({ rows: [mockUser] });
+        (pool.query as Mock).mockResolvedValue({ rows: [mockUser] });
 
         const result = await authRepository.findByEmail('test@example.com');
         expect(result).toEqual(mockUser);
@@ -29,8 +29,8 @@ describe('authRepository', () => {
     })
 
     it('should register a new user', async () => {
-        const mockUser = { fullName: 'John Doe', email: 'test@example.com', passwordHash: 'hashedpassword', phoneNumber: '1234567890', profileImage: 'image.jpg', role: 'user', status: 'active' };
-        (pool.query as any).mockResolvedValue({ rows: [mockUser] });
+        const mockUser = { fullName: 'John Doe', email: 'test@example.com', passwordHash: 'hashedpassword', phoneNumber: '1234567890', profileImage: 'image.jpg', role: 'client' };
+        (pool.query as Mock).mockResolvedValue({ rows: [mockUser] });
 
         const result = await authRepository.registerUser(mockUser);
         expect(result).toEqual(mockUser);

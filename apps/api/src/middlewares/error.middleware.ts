@@ -1,13 +1,13 @@
-import { Request, Response, NextFunction } from 'express';
+import { Request, Response } from 'express';
+import { AppError } from '../utils/appError.utils';
 
 export const errorHandler = (
-    err: any,
+    err: AppError,
     req: Request,
     res: Response,
-    next: NextFunction
 ) => {
-    let statusCode = err.statusCode || 500;
-    let message = err.message || 'A apărut o eroare internă de server';
+    const statusCode = err.statusCode || 500;
+    const message = err.message || 'A apărut o eroare internă de server';
 
     return res.status(statusCode).json({
         success: false,

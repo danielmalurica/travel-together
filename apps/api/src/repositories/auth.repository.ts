@@ -23,7 +23,7 @@ export const authRepository = {
             passwordHash,
             phoneNumber,
             profileImage,
-            'user',
+            'client',
             'active'
         ]
         const res = await pool.query(SQL_QUERY, values);

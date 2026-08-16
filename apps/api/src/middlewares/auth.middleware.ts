@@ -1,6 +1,5 @@
 import { AppError } from "../utils/appError.utils";
 import { verifyToken } from "../utils/jwt";
-import jwt from 'jsonwebtoken';
 import { asyncHandler } from "./asyncHandler";
 import express from "express";
 
@@ -8,15 +7,15 @@ type Request = express.Request;
 type Response = express.Response;
 type NextFunction = express.NextFunction;
 
-declare global {
-    namespace Express {
-        interface Request {
-            user?: {
-                userId: string;
-                email: string;
-                role?: string;
-            };
-        }
+
+
+declare module 'express' {
+    export interface Request {
+        user?: {
+            userId: string;
+            email: string;
+            role?: string;
+        };
     }
 }
 

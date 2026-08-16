@@ -7,7 +7,7 @@ export default tseslint.config(
     {
         ignores: ['dist/**', 'node_modules/**'],
         rules: {
-            'no-console': 'warn',
+            'no-console': 'off',
             '@typescript-eslint/no-unused-vars': 'error',
             '@typescript-eslint/no-explicit-any': 'warn'
         }
