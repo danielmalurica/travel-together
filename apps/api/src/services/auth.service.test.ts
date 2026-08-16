@@ -28,12 +28,13 @@ describe('authService', () => {
     });
 
     const mockUserData = {
+        id: 1,
         fullName: 'John Doe',
         email: 'john.doe@example.com',
         password: 'password123',
         phoneNumber: '1234567890',
         profileImage: 'profile.jpg',
-        role: 'user',
+        role: 'client' as "client" | "admin" | "guide",
         status: 'active',
     };
 

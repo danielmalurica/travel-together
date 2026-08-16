@@ -20,7 +20,7 @@ export const sendResponse = <T>(
   statusCode: number,
   data: T,
   message?: string,
-  meta?: unknown
+  meta?: { page: number; limit: number; total: number; totalPages: number; } | undefined
 ) => {
   const response = new ApiResponse(statusCode, data, message, meta);
 
