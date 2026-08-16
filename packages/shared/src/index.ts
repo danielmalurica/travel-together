@@ -1,1 +1,1 @@
-export const testMessage = "Salutare din pachetul @travel-together/shared!";
+export * from './schemas/user.schema'

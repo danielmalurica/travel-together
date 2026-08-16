@@ -1,16 +1,18 @@
 import express from 'express';
-import { testMessage } from '@travel-together/shared';
+import authRoute from './routes/auth.routes';
+import { errorHandler } from './middlewares/error.middleware';
+import cookieParser from 'cookie-parser';
 
 const app = express();
-const port = 3001;
+app.use(express.json());
+app.use(cookieParser());
 
-app.get('/', (req, res) => {
-    res.json({
-        status: 'API Funcțional',
-        mesajShared: testMessage
-    });
+app.use("/api/test", (req, res) => {
+    res.send("test");
 });
 
-app.listen(port, () => {
-    console.log(`🚀 Serverul API rulează pe http://localhost:${port}`);
-});
+app.use("/api/auth", authRoute);
+
+app.use(errorHandler);
+
+export default app;
